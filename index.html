@@ -14,7 +14,7 @@
 /* The palette is the room in the photographs: midnight walls, oxblood, table linen, lantern light */
 :root{
   color-scheme:dark;
-  --night:#0d0e1b; --night-2:#171929; --wine:#560f20; --wine-2:#6b1629; --red:#8f1d38; --red-2:#a52443;
+  --night:#0e152b; --night-2:#19213b; --wine:#560f20; --wine-2:#6b1629; --red:#8f1d38; --red-2:#a52443;
   --bone:#efe9e2; --bone-2:#e3dad0; --ink:#17131a; --lamp:#e6cfa6;
   --display:Amp,'Playfair Display',Georgia,serif;
   --text:'Hanken Grotesk','Helvetica Neue',Arial,sans-serif;
@@ -62,18 +62,23 @@ nav .btn{flex:none;white-space:nowrap;min-height:44px;padding-inline:22px;font-s
 
 /* Opening: the hosts stand in the same room as the words */
 .hero{position:relative;min-height:min(100svh,1000px);display:flex;flex-direction:column;justify-content:flex-end}
-.hero .photo{position:absolute;inset:0 0 0 auto;width:min(54vw,900px);-webkit-mask-image:linear-gradient(90deg,transparent,#000 34%);mask-image:linear-gradient(90deg,transparent,#000 34%)}
-.hero .photo::after{content:"";position:absolute;inset:55% 0 0;background:linear-gradient(transparent,var(--night))}
-.hero .photo::before{content:"";position:absolute;z-index:1;inset:0 0 auto;height:150px;background:linear-gradient(rgba(13,14,27,.88),rgba(13,14,27,.6) 45%,transparent)}
+.hero .photo{position:absolute;inset:0 0 0 auto;clip-path:inset(0 0 3px);width:min(54vw,900px);-webkit-mask-image:linear-gradient(90deg,transparent,#000 34%);mask-image:linear-gradient(90deg,transparent,#000 34%)}
+.hero .photo::after{content:"";position:absolute;inset:55% 0 -1px;background:linear-gradient(transparent,var(--night) 97%)}
+.hero .photo::before{content:"";position:absolute;z-index:1;inset:0 0 auto;height:150px;background:linear-gradient(rgba(14,21,43,.88),rgba(14,21,43,.6) 45%,transparent)}
 .hero img{width:100%;height:100%;object-fit:cover;object-position:50% 26%}
 .hero .wrap{position:relative;width:100%}
 /* The words sit in the middle between navigation and bar */
-.hero .title{margin-top:auto;padding-block:92px 0}
-h1{font-size:clamp(56px,min(9.1vw,15.5svh),144px);line-height:.95;letter-spacing:-.03em}
+.hero .title{margin-top:auto;padding-block:clamp(72px,10.5svh,92px) 0}
+h1{font-size:clamp(56px,min(9.1vw,12.2svh),132px);line-height:.95;letter-spacing:-.03em}
 h1 span{display:block}
 h1 .by{margin-top:.55em;font-size:.31em;line-height:1.1;letter-spacing:-.02em;color:var(--lamp)}
-.hero .lead{max-width:1360px;margin-block:22px auto;padding-bottom:36px}
+.hero .lead{max-width:1360px;margin-block:20px 0}
 .hero .lead span{display:block;max-width:31em}
+/* The evening: a glimpse of the table next to one sentence */
+.hero .table{display:flex;align-items:center;gap:18px;margin-block:clamp(18px,3svh,30px) auto;padding-bottom:clamp(20px,3.6svh,36px)}
+.hero .table img{flex:none;width:144px;height:90px;border-radius:4px;filter:brightness(1.22);object-position:50% 50%}
+.hero .table h2{font-size:24px;line-height:1.2;letter-spacing:-.015em;color:var(--lamp)}
+.hero .table p{margin-top:4px;max-width:23.5em;font-size:16px;line-height:1.45;color:#d3cfd0;text-wrap:pretty}
 /* Where and when, readable at a glance */
 .facts{position:relative;background:var(--wine);padding-block:34px}
 .facts .wrap{position:relative;display:grid;grid-template-columns:repeat(5,auto);justify-content:space-between;gap:22px 24px;align-items:center}
@@ -100,45 +105,94 @@ h1 .by{margin-top:.55em;font-size:.31em;line-height:1.1;letter-spacing:-.02em;co
 
 /* The problem: three words, each with its picture */
 .head{display:grid;gap:24px;max-width:58em}
+#create .head{max-width:none}
+@media(min-width:901px){#create h2{font-size:clamp(28px,3.5vw,48px)}}
 .gaps{margin-top:clamp(40px,5vw,72px);display:grid;gap:clamp(48px,6vw,88px)}
-.gaps>li{display:grid;grid-template:"word see" auto "text see" auto/minmax(0,1.38fr) minmax(0,1fr);gap:clamp(14px,1.6vw,24px) clamp(32px,4.4vw,72px);align-content:center}
+.gaps>li{display:grid;grid-template:"word . see" auto "text . see" auto/43% minmax(0,1fr) 43%;gap:clamp(14px,1.6vw,24px) 0;align-content:center}
+@media(min-width:901px){.gaps>li:nth-child(2){grid-template:"see . word" auto "see . text" auto/43% minmax(0,1fr) 43%}}
 .gaps>li>div:not(.see){grid-area:text;align-self:start;max-width:29em}
-.word{grid-area:word;align-self:end;color:var(--lamp);font:400 clamp(42px,7vw,112px)/1.15 var(--display);letter-spacing:-.035em}
+.word{grid-area:word;align-self:end;display:grid;color:var(--bone);font:400 clamp(42px,5.5vw,70px)/1.15 var(--display);letter-spacing:-.035em}
+.word span{grid-area:1/1;transition:opacity .5s ease-out .12s,transform .7s var(--out) .12s}
+.word span+span,.solved .word span:first-child{opacity:0;transform:translateY(.22em);transition-duration:.2s;transition-delay:0s}
+.word span+span{color:var(--lamp)}
+.solved .word span:first-child{transform:translateY(-.22em)}
+.solved .word span+span{opacity:1;transform:none;transition-duration:.5s,.7s;transition-delay:.12s}
 .gaps h3{font-size:21px;line-height:1.35;font-weight:550;margin-bottom:10px;text-wrap:balance}
-.end{margin-top:clamp(52px,5vw,76px);display:grid;grid-template-columns:minmax(0,1.38fr) minmax(0,1fr);gap:16px clamp(32px,4.4vw,72px);align-items:center}
+.end{margin-top:clamp(52px,5vw,76px);display:grid;grid-template-columns:minmax(0,1fr) 43%;gap:16px 0;align-items:center}
 .end h3{font-size:clamp(29px,3.2vw,50px);line-height:1.1}
 
-/* Seen, found, paid: one picture per word */
-.see{grid-area:see;position:relative;height:clamp(250px,23.5vw,380px);border-radius:16px;overflow:hidden;background:linear-gradient(135deg,rgba(255,255,255,.11),rgba(255,255,255,.04));box-shadow:inset 0 0 0 1px rgba(255,255,255,.11);font-family:var(--display);letter-spacing:-.01em}
-.crowd{position:absolute;inset:0 -14%;display:grid;grid-template-columns:repeat(3,1fr);place-items:center;padding-block:4%;font-size:clamp(18px,1.6vw,25px);color:rgba(239,233,226,.36)}
-.crowd span{white-space:nowrap;opacity:.6}
-.crowd span:is(:nth-child(5),:nth-child(8),:nth-child(11)){opacity:0}
-.see .you{position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(92px,9.4vw,150px);line-height:1;letter-spacing:-.045em;color:var(--lamp)}
-.find{--row:clamp(44px,4.1vw,66px);position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding-inline:clamp(20px,2.4vw,38px)}
-.find>p{display:flex;align-items:center;gap:14px;height:calc(var(--row) + 6px);margin-bottom:10px;padding-inline:18px;border-radius:12px;background:var(--bone);color:var(--ink);font:400 17px/1 var(--text);letter-spacing:0}
-.find svg{flex:none;width:18px;height:18px;fill:none;stroke:var(--red);stroke-width:1.6;stroke-linecap:round}
-.find li{display:flex;align-items:center;height:var(--row);padding-inline:18px;font-size:clamp(20px,1.8vw,28px);color:rgba(239,233,226,.36)}
-.find li.me{font-size:clamp(26px,2.5vw,40px);color:var(--lamp)}
-.paid{position:absolute;inset:0;display:grid;grid-template:minmax(0,1fr) auto/1fr 1fr;gap:12px clamp(16px,1.8vw,28px);padding:clamp(22px,2.4vw,38px) clamp(24px,3.4vw,54px) clamp(16px,1.6vw,24px);text-align:center;font-size:clamp(20px,1.8vw,28px)}
-.paid i{border-radius:4px;background:rgba(239,233,226,.24)}
-.paid i+i{background:var(--lamp)}
-.paid span:last-child{color:var(--lamp)}
+/* Seen, found, paid: one picture per word, no frame. The CSS holds the final picture, GSAP plays the way there */
+.see{grid-area:see;position:relative;height:clamp(270px,24vw,400px);font-family:var(--display);letter-spacing:-.01em}
+.see>div{position:absolute;inset:0 0 var(--sw,0)}
+.live .see{--sw:68px;height:calc(clamp(270px,24vw,400px) + 68px)}
+.dots svg{display:block;width:100%;height:100%;overflow:visible}
+.dots .dot{fill:var(--lamp)}
+.dots .ring{fill:none;stroke:var(--lamp);stroke-width:1.25}
+.dots .core circle{fill:var(--lamp);stroke:var(--lamp);stroke-width:0}
+.live .see>div{cursor:pointer}
+.dots text{font:400 35px var(--display);letter-spacing:-.03em;text-anchor:middle;fill:var(--ink)}
+.see button{display:none;position:absolute;left:0;bottom:0;align-items:center;gap:14px;min-height:44px;font:400 17px/1 var(--text);letter-spacing:0;color:var(--bone)}
+.live .see button{display:flex}
+.see button i{position:relative;width:46px;height:22px;border-radius:11px;box-shadow:inset 0 0 0 1px var(--lamp);transition:background-color .4s ease-out}
+.see button i::after{content:"";position:absolute;top:5px;left:5px;width:12px;height:12px;border-radius:50%;background:var(--lamp);transition:transform .5s var(--out),background-color .3s ease-out}
+.see button[aria-checked=true] i{background:var(--lamp)}
+.see button[aria-checked=true] i::after{transform:translateX(24px);background:var(--night)}
+.see button:focus-visible{outline:none}
+.see button:focus-visible i{outline:1.5px solid var(--bone);outline-offset:4px}
+.see button.hint i::after{animation:hint 1.1s var(--out) .5s 2}
+@keyframes hint{40%{transform:translateX(7px)}}
+.find{--row:clamp(52px,4.8vw,80px);display:flex;flex-direction:column;justify-content:center}
+.find>p{display:flex;align-items:center;gap:14px;height:clamp(60px,5vw,80px);margin-bottom:14px;padding-inline:22px;border-radius:12px;background:var(--bone);color:var(--ink);font:400 clamp(17px,1.4vw,22px)/1 var(--text);letter-spacing:0}
+.find svg{flex:none;width:20px;height:20px;fill:none;stroke:var(--red);stroke-width:1.6;stroke-linecap:round}
+.find u{width:1.5px;height:1.25em;margin-left:-12px;background:var(--red);opacity:0}
+.find li{display:flex;align-items:center;height:var(--row);padding-inline:22px;font-size:clamp(21px,1.9vw,31px);color:rgba(239,233,226,.36)}
+.find li.me{position:relative;z-index:1;font-size:clamp(44px,4.3vw,72px);letter-spacing:-.035em;color:var(--lamp)}
+.find li span{transform-origin:0 50%}
+.paid{--in:clamp(12px,1.6vw,26px);display:grid;grid-template:minmax(0,1fr) auto/1fr clamp(56px,6.4vw,108px) 1fr;row-gap:14px;padding-inline:var(--in);font-size:clamp(21px,1.9vw,31px);line-height:1.2;text-align:center}
+.paid::after{content:"";grid-area:1/1/2/-1;align-self:end;height:1px;margin-inline:calc(var(--in)*-1);background:rgba(239,233,226,.42)}
+.paid i{grid-area:1/1;border-radius:3px 3px 0 0;background:#525a73;transform-origin:50% 100%}
+.paid svg+i{grid-column:3;background:var(--lamp)}
+.paid svg{grid-area:1/2;align-self:center;justify-self:center;width:58%;overflow:visible;fill:none;stroke:var(--lamp);stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.paid span{grid-area:2/1}
+.paid span:last-child{grid-column:3;color:var(--lamp)}
 
-/* CREATE: the letters are the control */
-.letters{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));margin:clamp(40px,5vw,72px) -.5vw 0}
-.letters button{font:400 clamp(52px,15.5vw,244px)/1 var(--display);letter-spacing:-.04em;opacity:.3;transition:opacity .25s ease-out;padding-block:.06em}
-.letters button:hover{opacity:.62}
-.letters button[aria-pressed=true]{opacity:1}
-.gains{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-inline:-.5vw;text-align:center;font:400 clamp(19px,2.5vw,40px)/1.2 var(--display);letter-spacing:-.02em;color:var(--lamp)}
-.gains span{opacity:.38;transition:opacity .35s ease-out}
-.letters:has(:nth-child(-n+2)[aria-pressed=true])~.gains :first-child,.letters:has(:nth-child(n+3):nth-child(-n+4)[aria-pressed=true])~.gains :nth-child(2),.letters:has(:nth-child(n+5)[aria-pressed=true])~.gains :last-child{opacity:1}
-.meaning{display:grid;margin-top:clamp(32px,3.4vw,52px)}
-.meaning>div{grid-area:1/1;visibility:hidden;opacity:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px clamp(28px,4vw,64px);transition:opacity .3s ease-out}
-.meaning>.now{visibility:visible;opacity:1}
-.meaning h3{font-size:clamp(30px,3.1vw,46px);line-height:1.08}
-.meaning b{display:block;font-weight:550;font-size:19px;line-height:1.35;margin-bottom:8px}
-.meaning p{font-size:16px}
-.meaning small{display:block;font-size:15px;opacity:.75;margin-bottom:6px}
+/* One system: a single gold thread runs from being seen to being found to being paid, above the letters that do it */
+.flow{--p:clamp(16px,3vw,52px);position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));height:clamp(170px,14.6vw,240px);margin:clamp(30px,3.2vw,48px) -.5vw 0;font-family:var(--display);letter-spacing:-.01em}
+.flow>div{position:relative;margin-inline:var(--p)}
+.flow svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.flow path{fill:none;stroke:var(--lamp);stroke-width:1.25;stroke-linecap:round}
+.f2{display:grid;grid-template-rows:1.25fr 1.2fr 1fr 1fr;gap:8px;font-size:clamp(16px,1.35vw,22px)}
+.f2 p{display:flex;align-items:center;padding-inline:18px;border-radius:8px;background:rgba(239,233,226,.09);color:rgba(239,233,226,.5);font-size:inherit;max-width:none}
+.f2 p:first-child{background:var(--bone);color:var(--ink);font:400 clamp(15px,1.2vw,19px)/1 var(--text);letter-spacing:0}
+.f2 .me{position:relative;z-index:1;background:var(--lamp);color:var(--ink);font-size:clamp(21px,1.85vw,31px)}
+.f3{display:grid;grid-template:minmax(0,1fr) auto/1fr 1fr;gap:10px clamp(16px,2vw,34px);text-align:center;font-size:clamp(17px,1.45vw,24px);line-height:1.2}
+.f3 i{border-radius:3px 3px 0 0;background:rgba(239,233,226,.24)}
+.f3::after{content:"";grid-area:1/1/2/-1;align-self:end;height:1px;margin-inline:-10px;background:rgba(239,233,226,.42)}
+.f3 i,.f3 u{grid-area:1/1}
+.f3 span{grid-area:2/1}
+.f3 u{grid-column:2;display:grid;gap:3px;padding-bottom:4px}
+.f3 u s{border-radius:2px;background:var(--lamp)}
+.f3 span:last-child{grid-column:2;color:var(--lamp)}
+
+/* CREATE: the switch turns the system on, the letters light up one after the other */
+.sys{display:none;align-items:center;gap:16px;min-height:44px;margin-top:clamp(28px,3vw,44px);font:400 clamp(20px,1.7vw,25px)/1 var(--display);letter-spacing:-.01em;color:var(--bone)}
+.live .sys{display:flex}
+.sys i{position:relative;width:54px;height:26px;border-radius:13px;box-shadow:inset 0 0 0 1px var(--lamp);transition:background-color .4s ease-out}
+.sys i::after{content:"";position:absolute;top:6px;left:6px;width:14px;height:14px;border-radius:50%;background:var(--lamp);transition:transform .55s var(--out),background-color .3s ease-out}
+.sys[aria-checked=true] i{background:var(--lamp)}
+.sys[aria-checked=true] i::after{transform:translateX(28px);background:var(--wine)}
+.sys:focus-visible{outline:none}
+.sys:focus-visible i{outline:1.5px solid var(--bone);outline-offset:4px}
+.live .flow{cursor:pointer}
+.letters{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));margin:clamp(26px,2.6vw,42px) -.5vw 0;text-align:center;font:400 clamp(52px,15.5vw,244px)/1 var(--display);letter-spacing:-.04em}
+.letters span{position:relative;padding-block:.06em;color:rgba(239,233,226,.24)}
+.letters b{position:absolute;inset:0;padding-block:inherit;font-weight:400;color:var(--bone)}
+.meaning{list-style:none;margin:clamp(8px,1vw,16px) -.5vw 0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));text-align:center;font:400 clamp(18px,1.62vw,24px)/1.25 var(--display);letter-spacing:-.01em;text-wrap:balance}
+.meaning li{padding-inline:clamp(4px,.9vw,14px)}
+.gains{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:clamp(30px,3.2vw,50px) -.5vw 0;text-align:center;font:400 clamp(19px,3.1vw,48px)/1.2 var(--display);letter-spacing:-.025em;color:var(--lamp)}
+.gains span{display:grid}
+.gains b{grid-area:1/1;font-weight:400}
+.gains b:first-child{opacity:0;color:rgba(239,233,226,.62)}
 
 /* Programme */
 .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:64px clamp(40px,7vw,120px)}
@@ -174,32 +228,47 @@ summary::-webkit-details-marker{display:none}
 .night .acc details:hover{background:rgba(239,233,226,.05)}
 .night .acc details[open]{background:var(--night-2)}
 
-/* The ten guidebooks as one open menu across the full width: LinkedIn on midnight blue, Instagram on oxblood */
-.kit{margin-top:clamp(88px,10vw,160px)}
-#programme{padding-bottom:0}
-.card{display:grid;grid-template-columns:1fr 1fr;margin:clamp(48px,5.4vw,80px) calc(50% - 50vw) 0;color:var(--bone)}
-.card>div{--c:13,14,27;position:relative;isolation:isolate;overflow:clip;display:grid;grid-row:span 6;grid-template-rows:subgrid;row-gap:clamp(24px,2.2vw,36px);padding:25vw clamp(24px,3.4vw,64px) clamp(56px,5.4vw,88px) var(--gut);background:rgb(var(--c))}
-.card>div+div{--c:86,15,32;padding-left:clamp(24px,5vw,80px)}
-.card>div>img{position:absolute;z-index:-2;inset:0 0 auto;width:100%;height:auto;aspect-ratio:1;object-fit:cover;-webkit-mask-image:linear-gradient(#000 60%,transparent 97%);mask-image:linear-gradient(#000 60%,transparent 97%)}
-.card>div::before{content:"";position:absolute;z-index:-1;inset:0 -1px auto;height:calc(50vw + 1px);background:linear-gradient(rgba(var(--c),0) 34%,rgba(var(--c),.74) 62%,rgb(var(--c)) 98%)}
-.card h3{font:400 18px/1.4 var(--text)}
-.card b{display:block;font:400 clamp(27px,2.7vw,46px)/1.12 var(--display);font-variant-numeric:lining-nums;letter-spacing:-.022em;color:var(--lamp);text-wrap:balance}
-.card p{margin-top:8px;max-width:27em;font-size:17px;line-height:1.5;color:#e6dfdb;text-wrap:balance}
+/* The ten guidebooks: one small tile in the colours of the two hosts, the titles on two panes of glass */
+#programme{padding-bottom:clamp(60px,6vw,92px)}
+.kit{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:clamp(28px,4vw,72px);margin-top:clamp(56px,5vw,84px);padding:clamp(14px,1.4vw,22px);padding-left:clamp(28px,3.4vw,56px);border-radius:28px;overflow:clip;color:var(--bone);background:radial-gradient(90% 150% at 100% 100%,#7d2036,rgba(86,15,32,.9) 38%,rgba(86,15,32,0) 78%),linear-gradient(100deg,var(--night),#2a1730)}
+.kit .head{gap:14px;max-width:23em}
+.kit h2{font-size:clamp(27px,2.6vw,40px);line-height:1.12}
+.kit .lead{font-size:17px;line-height:1.5;color:#ddd6d1}
+.books{display:grid;grid-template-columns:auto auto;gap:clamp(10px,1vw,16px)}
+.books>*{padding:clamp(22px,2vw,32px) clamp(20px,2vw,34px) clamp(24px,2.2vw,34px);border-radius:14px;background:linear-gradient(145deg,rgba(255,255,255,.17),rgba(255,255,255,.05) 60%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.13),inset 0 1px 0 rgba(255,255,255,.2),0 18px 36px -22px rgba(0,0,0,.6)}
+.books h3 svg{flex:none;width:20px;height:20px}
+.books h3{display:flex;align-items:center;gap:10px;margin-bottom:16px;font:550 15px/1.4 var(--text);color:var(--lamp)}
+.books ul{display:grid;gap:9px;font:400 clamp(16px,1.4vw,21px)/1.25 var(--display);font-variant-numeric:lining-nums;letter-spacing:-.012em}
 
-/* Hosts */
-/* Both hosts share the same rows, so text, facts and link sit level */
-#hosts .pair{row-gap:0}
-.host{display:grid;grid-row:span 4;grid-template-rows:subgrid;align-items:start}
-@media(max-width:900px){.host+.host{margin-top:88px}}
-.host header>div{padding-top:clamp(2px,.7vw,10px)}
-.host header{display:flex;align-items:flex-start;gap:clamp(18px,1.9vw,28px)}
-.host .face{position:relative;flex:none;width:clamp(96px,8.8vw,132px);aspect-ratio:1;border-radius:50%;overflow:hidden}
-.host .face img{position:absolute;width:250%;max-width:none;height:auto;top:-2%;left:-71%}
-.host .srbuhi img{left:-76%}
-.host h3{font-size:clamp(29px,3.2vw,50px);line-height:1.08}
-.host .role{margin-top:8px;font-size:16px;line-height:1.45;opacity:.78}
+/* Hosts: two large portraits side by side, one on midnight blue, one on oxblood. Same rows, so text, facts and link sit level */
+#hosts{padding-bottom:0}
+.duo{display:grid;grid-template-columns:1fr 1fr;margin:clamp(48px,5.4vw,80px) calc(50% - 50vw) 0;color:var(--bone)}
+.host{--c:14,21,43;position:relative;isolation:isolate;overflow:clip;display:grid;grid-row:span 4;grid-template-rows:subgrid;align-items:start;padding:29vw clamp(24px,3.4vw,64px) clamp(56px,5.4vw,88px) var(--gut);background:rgb(var(--c))}
+.host+.host{--c:86,15,32;padding-left:clamp(24px,5vw,80px)}
+.host>img{position:absolute;z-index:-2;inset:0 0 auto;width:100%;height:auto;aspect-ratio:1;object-fit:cover;-webkit-mask-image:linear-gradient(#000 60%,transparent 97%);mask-image:linear-gradient(#000 60%,transparent 97%)}
+.host::before{content:"";position:absolute;z-index:-1;inset:0 -1px auto;height:calc(50vw + 1px);background:linear-gradient(rgba(var(--c),0) 34%,rgba(var(--c),.74) 62%,rgb(var(--c)) 98%)}
+/* Side by side, the two halves share one ground: photos and colours reach over the middle and dissolve into each other */
+@media(min-width:901px){
+  .duo{--o:7vw;--mid:linear-gradient(90deg,transparent,rgba(0,0,0,.08) 2.4vw,rgba(0,0,0,.28) 4.8vw,rgba(0,0,0,.5) 7vw,rgba(0,0,0,.72) 9.2vw,rgba(0,0,0,.92) 11.6vw,#000 14vw);--ends:linear-gradient(transparent,rgba(0,0,0,.5) 3.5vw,#000 8vw,#000 60%,transparent 97%);position:relative;isolation:isolate;overflow:clip;background:var(--night)}
+  .host,.host+.host{isolation:auto;overflow:visible;background:none}
+  .host>img{width:calc(100% + var(--o));max-width:none;height:50vw;aspect-ratio:auto;object-position:50% 0;-webkit-mask-image:var(--ends);mask-image:var(--ends)}
+  .host>img,.host::before,.host::after{-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;background-repeat:no-repeat}
+  .host>img,.host::before{clip-path:inset(2px 0)}
+  .host::before{height:50vw;background:linear-gradient(rgba(var(--c),0) 34%,rgba(var(--c),.74) 62%,rgba(var(--c),.88) 78%,rgba(var(--c),.6) 90%,rgba(var(--c),0))}
+  .host:first-child{padding-bottom:clamp(150px,15vw,240px)}
+  .host:first-child>img{z-index:-6}
+  .host:first-child::before{z-index:-5;right:calc(var(--o)*-1)}
+  .host:first-child::after{content:"";position:absolute;z-index:-4;inset:auto calc(var(--o)*-1) 0 0;height:clamp(440px,46vw,760px);background:linear-gradient(rgba(86,15,32,0),rgba(86,15,32,.05) 18%,rgba(86,15,32,.2) 36%,rgba(86,15,32,.46) 54%,rgba(86,15,32,.74) 70%,rgba(86,15,32,.93) 84%,var(--wine) 95%)}
+  .host+.host::after{content:"";position:absolute;z-index:-3;inset:0 0 0 calc(var(--o)*-1);background:linear-gradient(rgba(86,15,32,0) 4vw,var(--wine) 26vw);-webkit-mask-image:var(--mid);mask-image:var(--mid)}
+  .host+.host>img{z-index:-2;left:calc(var(--o)*-1);-webkit-mask-image:var(--ends),var(--mid);-webkit-mask-composite:source-in;mask-image:var(--ends),var(--mid);mask-composite:intersect}
+  .host+.host::before{left:calc(var(--o)*-1);-webkit-mask-image:var(--mid);mask-image:var(--mid)}
+}
+.host h3{font-size:clamp(38px,4.3vw,72px);line-height:1.05;color:var(--lamp)}
+.host .role{margin-top:12px;font-size:17px;line-height:1.45;color:#e6dfdb}
 .host .q{margin-top:32px;font-size:19px;line-height:1.55}
 .host ul{margin-top:26px;display:grid;gap:14px;font-weight:550;line-height:1.42}
+.host li{position:relative;padding-left:24px;text-wrap:balance}
+.host li::before{content:"";position:absolute;left:0;top:calc(.71em - 3px);width:6px;height:6px;border-radius:50%;background:var(--lamp)}
 .host details{margin-top:36px;border-radius:16px;background:linear-gradient(135deg,rgba(255,255,255,.13),rgba(255,255,255,.05));box-shadow:inset 0 0 0 1px rgba(255,255,255,.13);interpolate-size:allow-keywords;transition:background-color .3s ease-out,box-shadow .3s ease-out}
 .host details:hover{background-color:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px rgba(255,255,255,.26)}
 .host summary{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:84px;padding:14px clamp(22px,2.2vw,32px);border-radius:16px;font:400 clamp(25px,2.2vw,34px)/1.15 var(--display);letter-spacing:-.02em;color:var(--lamp)}
@@ -213,14 +282,17 @@ summary::-webkit-details-marker{display:none}
 
 /* Packages */
 #book{padding-top:clamp(56px,6vw,84px)}
+@media(min-width:901px){#book{position:relative;margin-top:-2px;padding-top:32px}}
 #book .head{max-width:none}
-#book h2{font-size:clamp(34px,4.1vw,60px);max-width:19em}
+#book h2{font-size:clamp(34px,4.1vw,60px);max-width:19em;margin-inline:auto;text-wrap:balance}
+#book .head,#book .offer{text-align:center;margin-inline:auto}
 .offer{margin-top:20px;font-size:clamp(19px,1.7vw,23px);line-height:1.4}
 .offer b{color:var(--lamp);font-weight:550}
 .packs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.4vw,20px);margin-top:clamp(32px,3.2vw,44px)}
 .pack{display:flex;flex-direction:column;background:var(--night);border-radius:8px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(0,0,0,.55)}
 .pack.light{background:var(--bone);color:var(--ink)}
 .pack img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:50% 30%}
+.pack.light img{filter:brightness(1.22)}
 .pack>div{display:flex;flex-direction:column;flex:1;padding:clamp(24px,2.3vw,36px)}
 .pack h3{text-wrap:wrap;font-size:clamp(25px,2vw,30px);line-height:1.08;min-height:3.24em}
 .pack .d2{margin-top:14px;min-height:3.2em}
@@ -240,6 +312,26 @@ summary::-webkit-details-marker{display:none}
 .ev #dinner{object-position:50% 92%}
 .ev figcaption{display:grid;grid-template-columns:1.2fr 1fr;gap:14px clamp(32px,5vw,80px);align-items:end;margin-bottom:32px}
 .ev h3{font-size:clamp(34px,4.2vw,60px)}
+/* Each photo opens the gallery */
+.shot{position:relative;display:block;width:100%;padding:0;cursor:zoom-in;overflow:hidden;border-radius:4px}
+.shot img{display:block;transition:transform .9s var(--out)}
+.shot span{position:absolute;right:18px;bottom:18px;padding:11px 18px;border-radius:999px;background:rgba(14,21,43,.62);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:inset 0 0 0 1px rgba(239,233,226,.3);color:var(--bone);font:400 16px/1.2 var(--text);transition:background-color .25s ease-out}
+.shot:hover span{background:rgba(14,21,43,.86)}
+@media(hover:hover){.shot:hover img{transform:scale(1.015)}}
+html:has(.gallery[open]){overflow:hidden;scrollbar-gutter:stable}
+.gallery{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:clamp(16px,2.4vw,36px) var(--gut);border:0;background:#0a1022;color:var(--bone);grid-template-rows:auto minmax(0,1fr) auto;gap:clamp(12px,1.6vw,22px);touch-action:pan-y pinch-zoom}
+.gallery[open]{display:grid;animation:rise .35s ease-out}
+@keyframes rise{from{opacity:0}}
+.gallery svg{display:block;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.25;stroke-linecap:round;stroke-linejoin:round}
+.gallery button{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(230,207,166,.45);color:var(--lamp);transition:background-color .2s ease-out}
+.gallery button:hover{background:rgba(230,207,166,.14)}
+.gallery .shut{justify-self:end;box-shadow:none}
+.gallery>img{width:100%;height:100%;object-fit:contain;-webkit-user-select:none;user-select:none}
+.gallery>div{display:flex;align-items:center;gap:12px}
+.gallery h3{font-size:clamp(22px,2.4vw,36px);line-height:1.15}
+.gallery p{margin:0 auto 0 8px;padding-right:10px;white-space:nowrap;font-size:16px;color:#cfc6c0}
+@media(prefers-reduced-motion:reduce){.gallery[open]{animation:none}.shot img{transition:none}}
+
 /* The second evening slides over the first, like the wine section further up */
 .ev figure+figure{position:relative;z-index:1}
 .ev figure+figure::before{content:"";position:absolute;z-index:-1;inset:0 calc(var(--gut)*-1);background:var(--night);box-shadow:0 -30px 60px -30px rgba(0,0,0,.8)}
@@ -289,10 +381,10 @@ dt{font-size:16px;opacity:.72}
 dd{font-size:20px;line-height:1.42}
 
 /* The last word: the women at the table, and a sheet of glass in front of them to take a seat */
-.last{position:relative;isolation:isolate;overflow:clip;padding-block:35vw clamp(56px,5vw,88px)}
-.last>img{position:absolute;z-index:-2;inset:0 0 auto;width:100%;height:53vw;object-fit:cover;object-position:50% 100%}
-.last::before{content:"";position:absolute;z-index:-1;inset:0 0 auto;height:calc(53vw + 1px);background:linear-gradient(rgba(86,15,32,0) 60%,var(--wine))}
-.glass{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.06fr);gap:clamp(32px,4.4vw,72px);align-items:center;padding:clamp(28px,3.4vw,52px);border-radius:24px;background:linear-gradient(135deg,rgba(255,255,255,.2),rgba(255,255,255,.07) 55%,rgba(255,255,255,.11));background-color:rgba(48,10,22,.42);-webkit-backdrop-filter:blur(26px) saturate(1.5);backdrop-filter:blur(26px) saturate(1.5);box-shadow:inset 0 0 0 1px rgba(255,255,255,.2),inset 0 1px 0 rgba(255,255,255,.34),0 40px 80px -30px rgba(20,2,8,.75)}
+.last{position:relative;isolation:isolate;overflow:clip;padding-block:38vw clamp(56px,5vw,88px)}
+.last picture>img{position:absolute;z-index:-2;inset:0 0 auto;width:100%;height:56vw;object-fit:cover;object-position:50% 100%}
+.last::before{content:"";position:absolute;z-index:-1;inset:0 0 auto;height:calc(56vw + 1px);background:linear-gradient(rgba(86,15,32,0) 60%,var(--wine))}
+.glass{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.06fr);gap:clamp(32px,4.4vw,72px);align-items:center;padding:clamp(28px,3.4vw,52px);border-radius:24px;background:linear-gradient(135deg,rgba(255,255,255,.2),rgba(255,255,255,.07) 55%,rgba(255,255,255,.11));background-color:rgba(48,10,22,.42);-webkit-backdrop-filter:blur(26px) saturate(1.5);backdrop-filter:blur(26px) saturate(1.5);box-shadow:inset 0 0 0 1px rgba(255,255,255,.2),inset 0 1px 0 rgba(255,255,255,.34),0 16px 44px -22px rgba(30,4,12,.5)}
 .last h2{font-size:clamp(38px,4.7vw,72px);line-height:1.04}
 .glass .lead{margin-top:20px;max-width:24em}
 .glass form{margin:0}
@@ -309,9 +401,9 @@ dd{font-size:20px;line-height:1.42}
 .last .btn{width:100%;margin-top:18px;min-height:68px;font-size:20px;border-radius:12px}
 .glass .safe{margin-top:16px;font-size:16px;text-align:center;text-wrap:balance}
 @media(max-width:900px){
-  .last{padding-top:300px}
-  .last>img{height:420px;object-position:42% 100%}
-  .last::before{height:421px}
+  .last{padding-top:47vw}
+  .last picture>img{height:62.5vw}
+  .last::before{height:calc(62.5vw + 1px)}
   .glass{grid-template-columns:minmax(0,1fr);padding:28px 20px 24px;border-radius:20px}
   .glass label{padding-inline:14px;margin-inline:-6px;font-size:17px}
   .glass label s{display:block;margin:0 0 4px;text-align:right}
@@ -327,15 +419,19 @@ footer a{padding-block:8px}
 @media(max-width:900px){
   nav>div{gap:16px}
   nav .to{display:none}
-  .pair,.meaning>div,.end{grid-template-columns:minmax(0,1fr)}
+  .pair,.end{grid-template-columns:minmax(0,1fr)}
+  .kit{grid-template-columns:minmax(0,1fr);gap:28px;padding:32px 12px 12px;border-radius:24px}
+  .kit .head{padding-inline:12px}
+  .books{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .books>*{padding:18px 14px 22px}
+  .books ul{font-size:16px}
   .gaps>li{grid-template:"word" auto "see" auto "text" auto/minmax(0,1fr)}
-  .see{height:clamp(230px,62vw,360px);margin-bottom:8px}
+  .see,.live .see{height:calc(clamp(244px,62vw,360px) + var(--sw,0px));margin-block:6px 14px}
   .prog{row-gap:104px}
-  .packs{grid-template-columns:minmax(0,1fr);max-width:540px}
+  .packs{grid-template-columns:minmax(0,1fr);max-width:540px;margin-inline:auto}
   .pack h3,.pack .d2{min-height:0}
-  .meaning>div{align-content:start;gap:22px}
 }
-@media(min-width:701px) and (max-width:900px){.hero .lead span{max-width:46vw}}
+@media(min-width:701px) and (max-width:900px){.hero .lead span,.hero .table>div{max-width:46vw}.hero .table>div{max-width:calc(46vw - 130px)}}
 @media(max-width:1040px){
   .facts .wrap{grid-template-columns:1fr 1fr;justify-content:normal;align-items:start}
   .facts .btn{grid-column:1/-1}
@@ -346,27 +442,37 @@ footer a{padding-block:8px}
   .ev figcaption{grid-template-columns:minmax(0,1fr);margin-bottom:26px}
   nav .name{font-size:17px;max-width:11em;white-space:normal}
   .hero{min-height:0}
-  .hero .photo{position:relative;width:100%;height:auto;aspect-ratio:1/1.12;min-height:0;flex:none;overflow:hidden;-webkit-mask-image:none;mask-image:none}
+  .hero .photo{position:relative;width:100%;height:auto;aspect-ratio:1/1.12;min-height:0;flex:none;overflow:hidden;-webkit-mask-image:linear-gradient(#000 60%,transparent 98%);mask-image:linear-gradient(#000 60%,transparent 98%)}
   .hero img{position:absolute;inset:0;object-position:50% 38%}
-  .hero .title{padding-block:0 30px;margin-top:-84px}
-  .hero .lead{order:1;margin-block:36px 0;padding-bottom:0}
+  .hero .title{padding-block:0 18px;margin-top:-104px}
+  .hero .lead{margin-block:0}
+  .hero .table{align-items:flex-start;gap:16px;margin-block:26px 0;padding-bottom:32px}
+  .hero .table img{position:static;width:128px;height:80px}
   .facts{padding-block:28px}
   .facts .wrap{grid-template-columns:1fr 1fr;gap:20px}
   .facts dt{font-size:27px}
   .facts dd{white-space:normal}
   h1{font-size:clamp(52px,17.6vw,96px)}
   .word{font-size:clamp(38px,12vw,84px)}
-  .card{grid-template-columns:minmax(0,1fr)}
-  .card>div,.card>div+div{padding:70vw var(--gut) 64px}
-  .card>div::before{height:calc(100vw + 1px)}
+  .duo{grid-template-columns:minmax(0,1fr)}
+  #hosts h2{font-size:clamp(20px,6.9vw,48px)}
+  .host,.host+.host{padding:74vw var(--gut) 64px}
+  .host::before{height:calc(100vw + 1px)}
   .stage{--ph:clamp(118px,35.5vw,200px);height:320px;padding:22px 0 20px 20px;padding-right:calc(var(--ph) + 24px)}
   .stage h3{font-size:clamp(28px,8.7vw,48px)}
   .stage strong{font-size:clamp(36px,10.6vw,58px)}
   .phone{right:14px;padding:5px;border-radius:24px 24px 0 0}
   .phone span{border-radius:19px 19px 0 0}
   .letters,.gains{margin-inline:-6px}
+  .board{display:flex;flex-direction:column}
+  .gains{margin-top:6px;font-size:clamp(14px,4.1vw,24px);letter-spacing:-.015em}
+  .meaning{order:1;grid-template-columns:minmax(0,1fr);gap:12px;margin:34px 0 0;text-align:left;font-size:24px}
+  .meaning li{padding:0}
+  .flow{grid-template-columns:minmax(0,1fr);grid-template-rows:180px 200px 190px;gap:64px;height:auto;margin-inline:0}
+  .flow>div{margin-inline:0}
   .ev img{height:auto;aspect-ratio:4/3}
-  .ev figure>img{width:100vw;max-width:none;margin-inline:calc(var(--gut)*-1)}
+  .shot{width:100vw;margin-inline:calc(var(--gut)*-1);border-radius:0}
+  .ev #dinner{aspect-ratio:3/2}
 }
 /* The bar keeps its look and simply stays at the foot of the screen; only small screens get a short form */
 .facts.fixed{position:fixed;inset:auto 0 0;z-index:10}
@@ -443,7 +549,8 @@ footer a{padding-block:8px}
 <header class="hero" id="top">
   <div class="photo"><img src="img/hosts.jpg" width="800" height="1200" alt="Elnura Ashimova and Srbuhi Sakunts, the hosts of the workshop"></div>
   <div class="wrap title"><h1><span>Build.</span><span>Impact.</span><span>Monetize.</span><span class="by">through your personal brand.</span></h1></div>
-  <p class="lead wrap"><span>One day in person across LinkedIn and Instagram, then ‘The Deal Table’: a strategic networking dinner for accomplished women.</span></p>
+  <p class="lead wrap"><span>In-person deep-dive workshop designed to build your strategic visibility. Through the CREATE System, align your positioning and content across LinkedIn and Instagram with a clear monetisation strategy.</span></p>
+  <div class="table wrap"><img src="img/card-table.jpg" width="1360" height="850" alt="Women around a long table at the dinner"><div><h2>Then, The Deal Table</h2><p>An intimate dinner where accomplished women open doors to clients, partnerships and collaborations.</p></div></div>
   <div class="hold"><div class="facts"><div class="wrap">
     <svg class="city" viewBox="13 4 206 91" aria-hidden="true">
       <!-- St. Michaelis, television tower, warehouse gable, Elbphilharmonie -->
@@ -474,25 +581,31 @@ footer a{padding-block:8px}
 <section class="band" id="problem"><div class="wrap">
   <div class="head"><h2>Why could staying invisible be the most expensive mistake of your next stage of growth?</h2></div>
   <ul class="gaps">
-    <li><p class="word">Visible</p>
-      <div class="see" aria-hidden="true"><div class="crowd"><span>Someone else</span><span>Someone else</span><span>Someone else</span><span>Someone else</span><span>Someone else</span><span>Someone else</span><span>Someone else</span><span>Someone else</span><span>Someone else</span><span>Someone else</span><span>Someone else</span><span>Someone else</span><span>Someone else</span><span>Someone else</span><span>Someone else</span></div><div class="you">You</div></div>
+    <li><p class="word"><span>Invisible</span><span aria-hidden="true">Visible</span></p>
+      <div class="see"><div class="dots" aria-hidden="true"></div><button type="button" role="switch" aria-checked="false"><i></i>Be seen</button></div>
       <div><h3>You’ve built something valuable. Does your reach reflect it?</h3><p class="soft">Clients, partners and decision-makers cannot choose what they never see. Limited visibility means missed opportunities.</p></div></li>
-    <li><p class="word">Discoverable</p>
-      <div class="see" aria-hidden="true"><div class="find"><p><svg viewBox="0 0 18 18"><circle cx="7.500" cy="7.500" r="5.500"/><path d="M11.700 11.700 16.500 16.500"/></svg>An expert in your field</p><ul><li class="me">You</li><li>Someone else</li><li>Someone else</li></ul></div></div>
+    <li><p class="word"><span>Undiscoverable</span><span aria-hidden="true">Discoverable</span></p>
+      <div class="see"><div class="find" aria-hidden="true"><p><svg viewBox="0 0 18 18"><circle cx="7.500" cy="7.500" r="5.500"/><path d="M11.700 11.700 16.500 16.500"/></svg><span>An expert in your field</span><u></u></p><ul><li class="me"><span>You</span></li><li><span>Someone else</span></li><li><span>Someone else</span></li></ul></div><button type="button" role="switch" aria-checked="false"><i></i>Be found</button></div>
       <div><h3>Someone is looking for what you offer. Can they find you?</h3><p class="soft">If your digital presence doesn’t communicate your value, the search will end with someone else.</p></div></li>
-    <li><p class="word">Monetized</p>
-      <div class="see" aria-hidden="true"><div class="paid"><i></i><i></i><span>Attention</span><span>Income</span></div></div>
+    <li><p class="word"><span>Unmonetized</span><span aria-hidden="true">Monetized</span></p>
+      <div class="see"><div class="paid" aria-hidden="true"><i></i><svg viewBox="0 0 48 24"><path d="M1 12H47"/><path d="M36 2L47 12L36 22"/></svg><i></i><span>Attention</span><span>Income</span></div><button type="button" role="switch" aria-checked="false"><i></i>Be paid</button></div>
       <div><h3>You’re earning attention. Is it generating a return?</h3><p class="soft">Content takes time. Without a system connecting interest to clients, sales or paid opportunities, that investment can go unrewarded.</p></div></li>
   </ul>
   <div class="end"><h3 class="d">One system solves all three.</h3><p>Visibility isn’t luck. It’s strategy and a system. The CREATE system connects visibility to impact and income.</p></div>
 </div></section>
 
 <section class="band wine" id="create"><div class="wrap">
-  <div class="head"><h2>Two platforms. One system to build influence and monetise your value.</h2>
-  <p class="lead">Define your positioning. Create content that attracts the right audience. Turn attention into clients, sales and paid opportunities, across LinkedIn and Instagram.</p></div>
-  <div class="letters" id="letters" role="group" aria-label="The CREATE system"></div>
-  <div class="gains"><span>Visible</span><span>Discoverable</span><span>Monetized</span></div>
-  <div class="meaning" id="meaning" aria-live="polite"></div>
+  <div class="head"><h2>Two platforms.<br>One system to build influence and monetise your value.</h2></div>
+  <button class="sys" type="button" role="switch" aria-checked="false"><i></i>CREATE System</button>
+  <div class="flow" aria-hidden="true"><svg><path/><path/></svg>
+    <div class="f1 dots"></div>
+    <div class="f2"><p>An expert in your field</p><p class="me">You</p><p>Someone else</p><p>Someone else</p></div>
+    <div class="f3"><i></i><u><s></s><s></s><s></s><s></s><s></s><s></s><s></s><s></s><s></s><s></s><s></s><s></s></u><span>Attention</span><span>Income</span></div></div>
+  <div class="board">
+    <div class="letters" id="letters" aria-hidden="true"></div>
+    <ol class="meaning" id="meaning"></ol>
+    <div class="gains"><span><b aria-hidden="true">Invisible</b><b>Visible</b></span><span><b aria-hidden="true">Undiscoverable</b><b>Discoverable</b></span><span><b aria-hidden="true">Unmonetized</b><b>Monetized</b></span></div>
+  </div>
 </div></section>
 </div>
 
@@ -503,33 +616,33 @@ footer a{padding-block:8px}
     <div><div class="stage w"><header><h3 class="d">Instagram</h3><p>Led by Srbuhi Sakunts</p></header><div><strong>20,600</strong><p>followers</p><a href="https://www.instagram.com/srbuhi_sakunts/">Follow on Instagram</a></div><a class="phone" href="https://www.instagram.com/srbuhi_sakunts/" tabindex="-1" aria-hidden="true"><span><img src="img/phone-instagram.jpg" alt=""></span></a></div><div class="acc" id="ig"></div></div>
   </div>
   <div class="kit">
-    <div class="head"><h2>Your extra: 10 mini-guidebooks, included in every package</h2>
-    <p class="lead">Take the CREATE System home with prompts, frameworks and workflows to put your strategy into action, from positioning and content creation to discoverability and professional conversations.</p></div>
-    <div class="card">
-      <div><img src="img/elnura.jpg" width="600" height="600" loading="lazy" alt="Elnura Ashimova"><h3>LinkedIn</h3>
-        <div><b>AI Brand Brain</b><p>Your story, tone, audience and offers in one place.</p></div>
-        <div><b>AI-Assisted Profile Audit</b><p>Headline, About and Featured sections that show your value in seconds.</p></div>
-        <div><b>Get Found by AI Checklist</b><p>Consistency, proof and authority: the signals that make you visible to AI-powered search.</p></div>
-        <div><b>AI Prompts for Posts in Your Voice</b><p>Turn one idea or voice memo into posts that sound like you.</p></div>
-        <div><b>Comments &amp; DM Playbook</b><p>The commenting and messaging routine that turns connections into conversations.</p></div>
-      </div>
-      <div><img src="img/srbuhi.jpg" width="600" height="600" loading="lazy" alt="Srbuhi Sakunts"><h3>Instagram</h3>
-        <div><b>AI for Content</b><p>Plan, batch and repurpose with less repetitive work.</p></div>
-        <div><b>AI Prompts for Hooks</b><p>Prompts for the first line of your next post.</p></div>
-        <div><b>AI-Assisted Bio Audit</b><p>What you stand for and whom you serve, clear at first glance.</p></div>
-        <div><b>The Go Viral Formula</b><p>Break down top-performing content and find the formats that suit you.</p></div>
-        <div><b>7 Carousels in 7 Days</b><p>One carousel a day, for one full week.</p></div>
-      </div>
+    <div class="head"><h2>Your extra: <span style="white-space:nowrap">10 mini-guidebooks,</span> included in every package</h2>
+    <p class="lead">Take the CREATE System home with prompts, frameworks and workflows to put your strategy into action.</p></div>
+    <div class="books">
+      <div><h3><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>LinkedIn</h3><ul>
+        <li>AI Brand Brain</li>
+        <li>AI-Assisted Profile Audit</li>
+        <li>Get Found by AI Checklist</li>
+        <li>AI Prompts for Posts in Your Voice</li>
+        <li>Comments &amp; DM Playbook</li>
+      </ul></div>
+      <div><h3><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.1"><rect x="1.05" y="1.05" width="21.9" height="21.9" rx="6.2"/><circle cx="12" cy="12" r="5.1"/></g><circle cx="18.4" cy="5.6" r="1.45" fill="currentColor"/></svg>Instagram</h3><ul>
+        <li>AI for Content</li>
+        <li>AI Prompts for Hooks</li>
+        <li>AI-Assisted Bio Audit</li>
+        <li>The Go Viral Formula</li>
+        <li>7 Carousels in 7 Days</li>
+      </ul></div>
     </div>
   </div>
 </div></section>
 
 <section class="band" id="hosts"><div class="wrap">
-  <div class="head"><h2>Two businesswomen. We built our personal brands. Visibility grew our businesses.</h2></div>
-  <div class="pair prog">
+  <div class="head"><h2>Two businesswomen. <br>We built our personal brands. <br>Visibility grew our businesses.</h2></div>
+  <div class="duo">
     <article class="host">
-      <header><span class="face elnura"><img src="img/elnura.jpg" width="600" height="600" alt="Portrait of Elnura Ashimova"></span><div><h3 class="d">Elnura Ashimova</h3>
-      <p class="role">Founder & Investor<br>Managing Director, Marvelous Projects</p></div></header>
+      <img src="img/elnura.jpg" width="600" height="600" loading="lazy" alt="Portrait of Elnura Ashimova"><header><h3 class="d">Elnura Ashimova</h3>
+      <p class="role">Founder & Investor<br>Managing Director, Marvelous Projects</p></header>
       <p class="q">I’ve built from zero: companies, communities and my own brand. I know what it means to start without a network, and what changes when the right people know your name. You don’t need to be louder. You need to be known for what you already do.</p>
       <ul><li>Built two companies, raised €500K while pregnant</li><li>Grew a tech talent community to 5,000 members</li><li>9,000+ followers on LinkedIn, podcast host, speaker</li></ul>
       <details><summary>Read my story<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8h14"/><path d="M8 1v14"/></svg></summary><div>
@@ -541,10 +654,10 @@ footer a{padding-block:8px}
       </div></details>
     </article>
     <article class="host">
-      <header><span class="face srbuhi"><img src="img/srbuhi.jpg" width="600" height="600" alt="Portrait of Srbuhi Sakunts"></span><div><h3 class="d">Srbuhi Sakunts</h3>
-      <p class="role">Business, Career & Visibility Strategist<br>Founder of Sakunts Consultancy, former M&A Lawyer</p></div></header>
+      <img src="img/srbuhi.jpg" width="600" height="600" loading="lazy" alt="Portrait of Srbuhi Sakunts"><header><h3 class="d">Srbuhi Sakunts</h3>
+      <p class="role">Business, Career & Visibility Strategist<br>Founder of Sakunts Consultancy, former M&A Lawyer</p></header>
       <p class="q">My portfolio career spans M&A, business development in technology and AI, and personal-brand strategy, with one consistent focus: positioning value, earning the right attention and generating business.</p>
-      <ul><li>Closed multimillion-euro international transactions, working with senior decision-makers</li><li>Contributed to a team that raised approximately €3M for an AI product</li><li>Grew my Instagram community from 1,300 to 20,000 followers in a few months</li><li>Turned personal-brand visibility into consultancy demand, digital-product sales, speaking engagements and partnerships</li></ul>
+      <ul><li>Closed multimillion-euro international deals</li><li>Part of a team that raised around €3M for an AI product</li><li>Grew from 1,300 to 20,000 followers on Instagram</li></ul>
       <details><summary>Read my story<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8h14"/><path d="M8 1v14"/></svg></summary><div>
         <p>My career has centred on understanding value, positioning it and turning it into commercial opportunity.</p>
         <p>As an M&A lawyer, I worked on multimillion-euro cross-border transactions alongside C-level stakeholders. I then moved into international business development and strategic partnerships across technology and AI, experience that underpins how I approach positioning, commercial relationships and growth.</p>
@@ -563,23 +676,23 @@ footer a{padding-block:8px}
   <div class="head"><h2>One day. Your highest-return investment in strategic visibility and in-person networking.</h2></div>
   <p class="offer" data-early><b>€100 off</b> every package until 15 January<span id="left"></span></p>
   <div class="packs">
-    <article class="pack"><img src="img/card-day.jpg" width="1240" height="930" alt="Women at a previous business brunch"><div>
+    <article class="pack"><img src="img/brunch-group.jpg" width="1450" height="1066" alt="Women at a previous business brunch"><div>
       <h3 class="d">Workshop</h3>
-      <p class="d2">Walk in with expertise. Walk out with a system that sells it.</p>
+      <p class="d2">Walk in with expertise. <br>Walk out with a system that sells it.</p>
       <p class="price" data-full="599">€499</p><p class="then soft" data-early>€599 from 16 January</p>
       <a class="btn" href="https://workshop.ssakunts.com" data-book>Book now for €499</a>
       <ul><li><b>2 hours on LinkedIn</b><span>led by Elnura Ashimova</span></li><li><b>2 hours on Instagram</b><span>led by Srbuhi Sakunts</span></li><li><b>1-hour business lunch</b></li><li><b>Your CREATE System toolkit</b><span>10 mini-guidebooks to put it into action</span></li><li><b>30-day plan and accountability partner</b></li></ul>
     </div></article>
-    <article class="pack light"><img src="img/card-dinner.jpg" width="960" height="720" alt="Candlelit table at a previous Deal Table dinner"><div>
+    <article class="pack light"><img src="img/card-table.jpg" width="1360" height="850" alt="Candlelit table at a previous Deal Table dinner"><div>
       <h3 class="d">Workshop + <nobr>The Deal Table</nobr></h3>
-      <p class="d2">Build your visibility by day. Talk business over dinner.</p>
+      <p class="d2">Build your visibility by day. <br>Talk business over dinner.</p>
       <p class="price" data-full="799">€699</p><p class="then soft" data-early>€799 from 16 January</p>
       <a class="btn" href="https://workshop.ssakunts.com" data-book>Book now for €699</a>
       <ul><li><b>Everything in the Workshop</b></li><li><b>The Deal Table dinner</b><span>curated strategic networking in Hamburg’s city centre</span></li><li><b>Conversations that open doors</b><span>to potential clients, partnerships and collaborations with accomplished women</span></li></ul>
     </div></article>
     <article class="pack"><img src="img/card-hosts.jpg" width="640" height="480" alt="Elnura Ashimova and Srbuhi Sakunts"><div>
       <h3 class="d">Workshop + The Deal Table + Private Strategy Session</h3>
-      <p class="d2">Your brand. Your strategy. Our full attention.</p>
+      <p class="d2">Your brand. Your strategy. <br>Our full attention.</p>
       <p class="price" data-full="999">€899</p><p class="then soft" data-early>€999 from 16 January</p>
       <a class="btn" href="https://workshop.ssakunts.com" data-book>Book now for €899</a>
       <ul><li><b>Everything in Workshop + The Deal Table</b></li><li><b>90 minutes, one to one</b><span>private strategy session on LinkedIn or Instagram, your choice</span></li><li><b>Tailored feedback on your profile and content</b><span>within four weeks of the workshop</span></li></ul>
@@ -592,10 +705,18 @@ footer a{padding-block:8px}
   <div class="head"><h2>The power of collective business intelligence</h2>
   <p class="lead">What one woman knows, another needs. We bring both to the same table and build a network you can act on.</p></div>
   <div class="ev">
-    <figure><figcaption><h3 class="d">The Deal Table</h3><p class="lead">Dinner with one intention: doing business together. Ambitious women around one table, sharing what they offer, saying what they need and opening doors for each other.</p></figcaption><img id="dinner" src="img/dinner.jpg" width="1600" height="1066" loading="lazy" alt="Group photo of the women at The Deal Table, around a candlelit dinner table"></figure>
-    <figure><figcaption><h3 class="d">Known. Valued. Aligned.</h3><p class="lead">Business brunch on personal branding and strategic visibility. Be known for your expertise, valued for what you bring and aligned with who you are.</p></figcaption><img src="img/brunch.jpg" width="1600" height="1066" loading="lazy" alt="Group photo of sixteen smiling women at Known. Valued. Aligned."></figure>
+    <figure><figcaption><h3 class="d">Known. Valued. Aligned.</h3><p class="lead">Business brunch on personal branding and strategic visibility. Be known for your expertise, valued for what you bring and aligned with who you are.</p></figcaption><button class="shot" type="button" aria-haspopup="dialog"><img src="img/brunch-group.jpg" width="1450" height="1066" loading="lazy" alt="Group photo of fifteen smiling women at Known. Valued. Aligned."><span>Open gallery</span></button></figure>
+    <figure><figcaption><h3 class="d">The Deal Table</h3><p class="lead">Dinner with one intention: doing business together. Ambitious women around one table, sharing what they offer, saying what they need and opening doors for each other.</p></figcaption><button class="shot" type="button" aria-haspopup="dialog"><img id="dinner" src="img/dinner.jpg" width="1600" height="1066" loading="lazy" alt="Group photo of the women at The Deal Table, around a candlelit dinner table"><span>Open gallery</span></button></figure>
   </div>
 </div></section>
+
+<dialog class="gallery" aria-label="Event photos">
+  <button class="shut" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg></button>
+  <img alt="">
+  <div><h3 class="d"></h3><p aria-live="polite"></p>
+    <button class="step" type="button" aria-label="Previous photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12H2M9 5l-7 7 7 7"/></svg></button>
+    <button class="step" type="button" aria-label="Next photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h20M15 5l7 7-7 7"/></svg></button></div>
+</dialog>
 
 <section class="band bone" id="voices"><div class="wrap cast">
   <h2>What women say</h2>
@@ -620,7 +741,7 @@ footer a{padding-block:8px}
 <!-- ===== DETAILS: HTML END ===== -->
 
 <section class="band wine last">
-  <img src="img/dinner.jpg" width="1600" height="1066" loading="lazy" alt="">
+  <picture><source media="(max-width:900px)" srcset="img/card-table.jpg"><img src="img/dinner.jpg" width="1600" height="1066" loading="lazy" alt=""></picture>
   <div class="wrap">
   <div class="glass">
     <div><h2>They took their seat.<br>Now take yours.</h2>
@@ -685,20 +806,28 @@ const left = all('#li details'), right = all('#ig details');
   if (b[i] && matchMedia('(min-width:901px)').matches && b[i].open !== d.open) b[i].open = d.open;
 })));
 
-// CREATE: letter, meaning, and the workshop steps behind it
-const DINNER = ['The Deal Table', 'A strategic networking dinner where accomplished women actively explore client opportunities, partnerships and collaborations.'];
-const CREATE = [
-  ['C', 'Craft your positioning', LI[1], IG[0]], ['R', 'Reach your target audience', LI[3], IG[2]],
-  ['E', 'Engage the right people', LI[4], IG[4]], ['A', 'Attract strategic attention', LI[2], IG[3]],
-  ['T', 'Translate visibility into revenue', LI[6], IG[6]], ['E', 'Expand your network, online and offline', LI[5], DINNER]
-];
-const step = (where, s) => `<div><small>${where}</small><b>${s[0]}</b><p>${s[1]}</p></div>`;
-$('#letters').innerHTML = CREATE.map(c => `<button type="button" aria-label="${c[0]}: ${c[1]}">${c[0]}</button>`).join('');
-$('#meaning').innerHTML = CREATE.map(c => `<div><h3 class="d">${c[1]}</h3>${step('On LinkedIn', c[2])}${step(c[3] === DINNER ? 'In person' : 'On Instagram', c[3])}</div>`).join('');
-const keys = all('#letters button'), texts = [...$('#meaning').children];
-const pick = n => keys.forEach((k, i) => { k.setAttribute('aria-pressed', i === n); texts[i].classList.toggle('now', i === n); });
-keys.forEach((k, i) => k.addEventListener('click', () => pick(i)));
-pick(0);
+// CREATE: one letter, one meaning. The workshop steps behind them follow in the programme
+const CREATE = ['Craft your positioning', 'Reach your target audience', 'Engage the right people', 'Attract strategic attention', 'Translate visibility into revenue', 'Expand your network, online and offline'];
+$('#letters').innerHTML = CREATE.map(c => `<span>${c[0]}<b>${c[0]}</b></span>`).join('');
+$('#meaning').innerHTML = CREATE.map(c => `<li>${c}</li>`).join('');
+{
+  // You in the middle of the field: 7 x 5 points, two rings, the light fades with distance
+  const field = Array.from({ length: 35 }, (_, i) => [8 + i % 7 * 74, 8 + (i / 7 | 0) * 66]).filter((_, i) => i !== 17);
+  all('.dots').forEach(d => d.innerHTML = `<svg viewBox="0 0 460 280">${field.map(([x, y]) => `<circle class="dot" cx="${x}" cy="${y}" r="8" opacity="${Math.max(.26, 1.02 - Math.hypot(x - 230, y - 140) / 290).toFixed(2)}"/>`).join('')}<circle class="ring" cx="230" cy="140" r="86" opacity=".8"/><circle class="ring" cx="230" cy="140" r="138" opacity=".42"/><circle class="ring" cx="230" cy="140" r="240" opacity="0"/><g class="core"><circle cx="230" cy="140" r="48"/><text x="230" y="151">You</text></g></svg>`);
+  $('.see .dots svg').setAttribute('preserveAspectRatio', 'xMinYMid meet');
+  const flow = $('.flow'), [one, two] = all('.flow path'), draw = () => {
+    const at = q => {
+      const e = $(q); let l = 0, t = 0;
+      for (let n = e; n !== flow; n = n.offsetParent) { l += n.offsetLeft; t += n.offsetTop; }
+      return { l, t, r: l + e.offsetWidth, b: t + e.offsetHeight, x: l + e.offsetWidth / 2, y: t + e.offsetHeight / 2 };
+    };
+    const curve = (x, y, X, Y, side) => side ? `M${x} ${y}C${(x + X) / 2} ${y} ${(x + X) / 2} ${Y} ${X} ${Y}` : `M${x} ${y}C${x} ${(y + Y) / 2} ${X} ${(y + Y) / 2} ${X} ${Y}`;
+    const crowd = at('.f1'), rad = 48 * Math.min((crowd.r - crowd.l) / 460, (crowd.b - crowd.t) / 280), you = { x: crowd.x, y: crowd.y, l: crowd.x - rad, r: crowd.x + rad, b: crowd.y + rad }, ask = at('.f2 p'), me = at('.f2 .me'), all3 = at('.f2'), att = at('.f3 i'), side = ask.l > you.l && ask.t < you.b;
+    one.setAttribute('d', side ? `M${you.r} ${you.y}H${crowd.r - 40}` + curve(crowd.r - 40, you.y, ask.l, ask.y, 1).replace(/^M\S+ \S+?(?=C)/, '') : curve(you.x, you.b, ask.x, ask.t));
+    two.setAttribute('d', side ? curve(me.r, me.y, att.l, att.t + (att.b - att.t) * .4, 1) : curve(all3.x, all3.b, att.x, att.t));
+  };
+  flow.draw = draw; new ResizeObserver(draw).observe(flow); document.fonts.ready.then(draw); draw();
+}
 
 {
   const P = 'https://www.linkedin.com/posts/', G = 'https://www.instagram.com/';
@@ -800,6 +929,30 @@ if (!matchMedia('(prefers-reduced-motion:reduce)').matches) {
   new ResizeObserver(stack).observe(first); stack();
 }
 
+// Gallery: every photo inside .shot takes part, in page order. More photos of an evening: add <img hidden> next to the first one
+{
+  const box = $('.gallery'), view = $('.gallery>img'), shots = all('.shot img'), steps = all('.gallery .step');
+  let at = 0, from = null;
+  const show = (n, way = 0) => {
+    at = (n + shots.length) % shots.length;
+    const s = shots[at];
+    view.src = s.src; view.alt = s.alt;
+    $('.gallery h3').textContent = s.closest('figure').querySelector('h3').textContent;
+    $('.gallery p').textContent = `${at + 1} of ${shots.length}`;
+    if (way && !matchMedia('(prefers-reduced-motion:reduce)').matches) view.animate([{ opacity: 0, transform: `translateX(${way * 36}px)` }, { opacity: 1, transform: 'none' }], { duration: 420, easing: 'cubic-bezier(.2,.7,.2,1)' });
+  };
+  all('.shot').forEach(b => b.addEventListener('click', () => { show(shots.indexOf(b.querySelector('img'))); box.showModal(); }));
+  steps.forEach((b, i) => b.addEventListener('click', () => show(at + (i ? 1 : -1), i ? 1 : -1)));
+  $('.gallery .shut').addEventListener('click', () => box.close());
+  box.addEventListener('keydown', e => { const w = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (w) show(at + w, w); });
+  box.addEventListener('touchstart', e => { from = e.touches.length === 1 ? e.touches[0].clientX : null; }, { passive: true });
+  box.addEventListener('touchend', e => {
+    if (from === null) return;
+    const d = e.changedTouches[0].clientX - from; from = null;
+    if (Math.abs(d) > 45) show(at + (d < 0 ? 1 : -1), d < 0 ? 1 : -1);
+  });
+}
+
 // The red bar sits at the foot of the hero and stays at the foot of the screen; its place in the hero is held open.
 // On small screens it is taller, so there it leaves with the hero first and comes back in its short form.
 const hold = $('.hold'), facts = $('.facts'), dock = $('.dock'), keep = () => {
@@ -820,6 +973,153 @@ addEventListener('scroll', keep, { passive: true });
 addEventListener('resize', () => { facts.classList.remove('fixed', 'docked'); hold.append(facts); hold.style.height = ''; keep(); });
 addEventListener('load', keep); document.fonts.ready.then(keep); keep();
 }
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"></script>
+<script>
+// Motion with GSAP. Without it the page simply shows the final pictures; with reduced motion the switches change them at once.
+if (window.gsap) document.fonts.ready.then(() => {
+  const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const $ = (q, r = document) => r.querySelector(q), all = (q, r = document) => [...r.querySelectorAll(q)];
+  const GREY = 'rgba(239,233,226,.62)', LAMP = '#e6cfa6';
+  const [seen, found, paid] = all('.see'), scenes = [];
+
+  // Seen: an empty outline in a grey field fills with light, and every ring it sends out lights the points it passes
+  const beSeen = box => {
+    const dots = all('.dot', box), rings = all('.ring', box), core = $('.core', box), disc = $('circle', core), word = $('text', core);
+    const tl = gsap.timeline(), R = [86, 138, 240], O = [.8, .42, 0];
+    tl.fromTo(disc, { fillOpacity: 0, strokeWidth: 1.25 }, { fillOpacity: 1, strokeWidth: 0, duration: .35, ease: 'power2.out' }, 0)
+      .fromTo(word, { fill: '#efe9e2' }, { fill: '#17131a', duration: .3 }, .05)
+      .fromTo(core, { scale: .84, svgOrigin: '230 140' }, { scale: 1, svgOrigin: '230 140', duration: .9, ease: 'expo.out' }, 0);
+    rings.forEach((g, i) => tl.fromTo(g, { attr: { r: 40 }, opacity: 0 }, { attr: { r: R[i] }, duration: 1.7, ease: 'expo.out' }, .06 + (2 - i) * .2)
+      .to(g, { keyframes: { opacity: [0, 1, O[i]] }, duration: 1.7, ease: 'none' }, .06 + (2 - i) * .2));
+    dots.forEach(d => {
+      const far = Math.hypot(d.getAttribute('cx') - 230, d.getAttribute('cy') - 140), rest = +d.getAttribute('opacity'), at = .06 + far / 360;
+      tl.fromTo(d, { fill: '#8f8c8e', opacity: .62, scale: 1, transformOrigin: '50% 50%' }, { fill: LAMP, opacity: 1, scale: 1.5, duration: .22, ease: 'power2.out' }, at)
+        .to(d, { opacity: rest, scale: 1, duration: .9, ease: 'power2.out' }, at + .22);
+    });
+    return tl;
+  };
+  scenes.push([seen, beSeen(seen).pause(), 0]);
+
+  // Found: the question is typed, the others answer, then you take first place
+  {
+    const q = $('p span', found), text = q.textContent, caret = $('u', found), [me, ...rest] = all('li', found), n = { i: 0 };
+    const tl = gsap.timeline({ paused: true });
+    tl.set(caret, { opacity: 1 }, 0)
+      .fromTo(n, { i: 0 }, { i: text.length, duration: 1.1, ease: 'none', onUpdate: () => { q.textContent = text.slice(0, Math.round(n.i)); } }, .2)
+      .to(caret, { opacity: 0, duration: .2 }, 1.45)
+      .fromTo(rest, { yPercent: -100, opacity: 0 }, { opacity: 1, duration: .4, stagger: .1, ease: 'power2.out' }, 1.45)
+      .fromTo(me, { yPercent: 200, opacity: 0 }, { opacity: 1, duration: .4, ease: 'power2.out' }, 1.65)
+      .fromTo(me.firstChild, { scale: .44, color: GREY }, { scale: 1, color: LAMP, duration: .8, ease: 'power3.inOut' }, 2.12)
+      .to(me, { yPercent: 0, duration: .8, ease: 'power3.inOut' }, 2.12)
+      .to(rest[1], { yPercent: 0, duration: .65, ease: 'power3.inOut' }, 2.14)
+      .to(rest[0], { yPercent: 0, duration: .65, ease: 'power3.inOut' }, 2.26);
+    scenes.push([found, tl, 2.12]);
+  }
+
+  // Paid: attention stands tall while income stays flat on the line. The arrow connects them, and income rises to the same height
+  {
+    const [a, b] = all('.paid i', paid), [la, lb] = all('.paid span', paid), [shaft, head] = all('.paid path', paid);
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo(a, { scaleY: 0 }, { scaleY: 1, duration: 1, ease: 'expo.out' }, .1)
+      .fromTo([la, lb], { opacity: 0 }, { opacity: i => i ? .5 : 1, duration: .5 }, .3)
+      .set([shaft, head], { strokeDasharray: i => i ? 30 : 46 }, 0)
+      .fromTo(shaft, { strokeDashoffset: 46, opacity: 0 }, { strokeDashoffset: 0, opacity: 1, duration: .45, ease: 'power2.inOut' }, 1.1)
+      .fromTo(head, { strokeDashoffset: 30, opacity: 0 }, { strokeDashoffset: 0, opacity: 1, duration: .3, ease: 'power2.out' }, 1.45)
+      .fromTo(b, { scaleY: .025 }, { scaleY: 1, duration: 1.1, ease: 'expo.out' }, 1.5)
+      .fromTo(b, { backgroundColor: '#525a73' }, { backgroundColor: LAMP, duration: .35, ease: 'power1.out' }, 1.45)
+      .fromTo(lb, { opacity: .5, color: '#efe9e2' }, { opacity: 1, color: LAMP, duration: .5, immediateRender: false }, 1.5);
+    scenes.push([paid, tl, 1.1]);
+  }
+
+  // Every picture opens on the way things are. The reader's switch turns it, and the title turns with it.
+  $('#problem').classList.add('live');
+  const shows = scenes.map(([box, tl, off]) => {
+    const sw = $('button', box), row = box.closest('li'), words = all('.word span', row), show = { on: false, ready: true, run: null };
+    const say = on => {
+      show.on = on; sw.setAttribute('aria-checked', on); row.classList.toggle('solved', on);
+      words[0].ariaHidden = on; words[1].ariaHidden = !on;
+    };
+    show.reset = () => { show.run && show.run.kill(); tl.invalidate().progress(1).pause(calm ? off : 0); show.ready = true; say(false); };
+    show.arrive = () => {
+      show.ready = false; sw.classList.add('hint');
+      if (!calm) show.run = tl.tweenTo(off, { ease: 'none' });
+    };
+    show.turn = () => {
+      show.ready = false; sw.classList.remove('hint'); show.run && show.run.kill();
+      say(!show.on);
+      if (calm) show.on ? tl.progress(1) : tl.pause(off);
+      else if (show.on) { if (tl.time() < off) tl.time(off); tl.timeScale(1).play(); }
+      else show.run = tl.tweenTo(off, { duration: .6, ease: 'power2.inOut' });
+    };
+    show.check = () => {
+      const q = box.getBoundingClientRect();
+      if (show.ready && q.top + q.height / 2 < innerHeight * .72) show.arrive();
+    };
+    sw.addEventListener('click', show.turn); box.firstElementChild.addEventListener('click', show.turn);
+    show.reset();
+    return show;
+  });
+  const cue = () => shows.forEach(s => s.check());
+  addEventListener('scroll', cue, { passive: true });
+  addEventListener('resize', () => { shows.forEach(s => { if (s.ready) s.reset(); }); cue(); });
+  cue();
+
+  // CREATE: opens on the way things are, then the system switches itself on. One thread runs through the three
+  // pictures while the letters below light up, one by one. The switch goes back and forth between before and after
+  {
+    const flow = $('.flow'), board = $('.board'), sw = $('.sys'), wires = all('path', flow), fills = all('#letters b'), lines = all('#meaning li'), gains = all('.gains span');
+    const START = [0, 1.9, 3.8], wide = () => innerWidth > 700;
+    $('#create').classList.add('live');
+    wires.forEach(w => { w.setAttribute('pathLength', 1); w.style.strokeDasharray = '1 2'; });
+    const pics = gsap.timeline({ paused: true }), text = gsap.timeline({ paused: true });
+    pics.add(beSeen($('.f1', flow)), 0);
+    [0, 1].forEach(n => pics.fromTo(wires[n], { strokeDashoffset: 1.02 }, { strokeDashoffset: 0, duration: .8, ease: 'power2.inOut' }, START[n + 1] - .65));
+    {
+      const [, me, ...rest] = all('.f2 p', flow), end = e => e.offsetTop + e.offsetHeight, GLASS = 'rgba(239,233,226,.09)';
+      pics.fromTo(me, { y: () => end(rest[1]) - end(me) }, { y: 0, duration: .9, ease: 'power3.inOut' }, START[1] + .1)
+        .fromTo(me, { backgroundColor: GLASS, color: 'rgba(239,233,226,.75)' }, { backgroundColor: LAMP, color: '#17131a', duration: .5 }, START[1] + .1)
+        .fromTo(rest, { y: () => me.offsetTop - rest[0].offsetTop }, { y: 0, duration: .75, ease: 'power3.inOut', stagger: { each: .1, from: 'end' } }, START[1] + .15);
+      const u = $('.f3 u', flow);
+      pics.fromTo(all('s', u), { x: () => -u.offsetLeft, opacity: 0 }, { x: 0, opacity: 1, duration: .75, ease: 'expo.out', stagger: { each: .08, from: 'end' } }, START[2] + .1)
+        .fromTo(all('.f3 span', flow)[1], { opacity: .5, color: '#efe9e2' }, { opacity: 1, color: LAMP, duration: .5 }, START[2] + .5);
+    }
+    fills.forEach((f, i) => {
+      const at = START[i >> 1] + .25 + i % 2 * .75;
+      text.fromTo(f, { opacity: 0 }, { opacity: 1, duration: .25, ease: 'power1.out' }, at + .2)
+        .fromTo(lines[i], { opacity: .34, y: 10 }, { opacity: 1, y: 0, duration: .8, ease: 'expo.out' }, at + .2);
+    });
+    gains.forEach((g, n) => text.to(g.firstChild, { opacity: 0, y: -14, duration: .3, ease: 'power2.in' }, START[n] + 1.25)
+      .fromTo(g.lastChild, { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: .8, ease: 'expo.out' }, START[n] + 1.5));
+    // "Invisible" is hidden in the CSS, so its way out starts from here
+    gsap.set(gains.map(g => g.firstChild), { opacity: 1 });
+    let on = false, ready = true, seen = false, width = innerWidth, runs = [];
+    const say = v => { on = v; sw.setAttribute('aria-checked', v); };
+    const stop = () => { runs.forEach(t => t.kill()); runs = []; };
+    const jump = v => { stop(); [pics, text].forEach(t => { t.progress(1); t.pause(v ? t.duration() : 0); }); };
+    const turn = v => {
+      ready = false; stop(); say(v);
+      if (calm) jump(v);
+      else if (v) { pics.play(); if (wide() || seen) text.play(); }
+      else runs = [pics, text].map(t => t.tweenTo(0, { duration: .8, ease: 'power2.inOut' }));
+    };
+    const look = () => {
+      const f = flow.getBoundingClientRect(), b = board.getBoundingClientRect();
+      if (ready && f.top + Math.min(f.height, 240) / 2 < innerHeight * .72) { ready = false; runs = [gsap.delayedCall(calm ? 0 : .9, () => turn(true))]; }
+      if (!seen && b.top + 60 < innerHeight * .8) { seen = true; if (on && !calm) text.play(); }
+      if (!ready && seen) removeEventListener('scroll', look);
+    };
+    jump(false); say(false);
+    [sw, flow].forEach(e => e.addEventListener('click', () => turn(!on)));
+    addEventListener('scroll', look, { passive: true }); look();
+    addEventListener('resize', () => {
+      if (innerWidth === width) return;
+      width = innerWidth;
+      [pics, text].forEach(t => t.pause(0).invalidate());
+      jump(on);
+    });
+  }
+});
 </script>
 </body>
 </html>
