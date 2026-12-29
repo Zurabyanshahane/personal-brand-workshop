@@ -1,7 +1,7 @@
-:HL["/personal-brand-workshop/_next/static/chunks/08-7a-4sgn6aw.css","style"]
+:HL["/personal-brand-workshop/_next/static/chunks/32nu_ln_d_1v9.css","style"]
 :HL["/personal-brand-workshop/_next/static/media/9d036f80216c14ee-s.p.3u4lli0-axodc.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/personal-brand-workshop/_next/static/media/b8dfa3d21eb22018-s.p.3lxpqujs87tck.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 3:[["children",{"s":"__PAGE__","h":160}]]
 2:[["children",{"s":"privacy","h":96,"c":"$Q3"}]]
 1:[["children",{"s":"(legal)","h":96,"c":"$Q2"}]]
-0:{"b":"-0QV79Q--4KvetzN53vTs","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"3T8cb5vLjbdBHbLs4qi4Y","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
